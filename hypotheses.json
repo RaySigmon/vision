@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "head_seq_id": 47,
-  "head_entry_sha256": "4caea8eb28139be31f7348d1097f9000a73fe3b30bead937efe8959021b20f8d",
+  "head_seq_id": 48,
+  "head_entry_sha256": "c4b85296c1061bafac0b7d31e30df402ce00ab29c28850a1525e3b247c38ab5a",
   "hypotheses": [
     {
       "hypothesis_id": "H-01",
@@ -9,7 +9,7 @@
       "domain_chain": "L1 -> Ionosphere -> Ground Geomag -> Grid/ATC",
       "statement": "Coupled L1 southward Bz flips, D-RAP polar HF absorption, and ground |dB/dt| spikes (hub_geomag_ground) will flag regional power-grid frequency/reserve stress (hub_grid_namer, hub_grid_europe) and high-latitude aviation disruptions 30-90 minutes before isolated single-domain thresholds fire.",
       "status": "CANDIDATE PRECURSOR LOGGED",
-      "prospective_anomaly_count": 2,
+      "prospective_anomaly_count": 6,
       "verified_hit_count": 0,
       "research_note_count": 1,
       "registration_seq_id": 38,
@@ -33,29 +33,29 @@
         },
         {
           "hub_id": "hub_iono_north",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.3773,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 24
         },
         {
           "hub_id": "hub_grid_namer",
-          "verdict": "VETO",
-          "surprise_norm": 0.12,
+          "verdict": "CALM",
+          "surprise_norm": 0.0571,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0754,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0422,
+          "surprise_norm": 0.0284,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         }
@@ -78,7 +78,7 @@
         {
           "hub_id": "hub_abyssal_dart",
           "verdict": "VETO",
-          "surprise_norm": 0.3602,
+          "surprise_norm": 0.2887,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 12
         },
@@ -129,7 +129,7 @@
         {
           "hub_id": "hub_ocean_npac",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0599,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 230
         },
@@ -157,21 +157,21 @@
         {
           "hub_id": "hub_air_namer",
           "verdict": "CALM",
-          "surprise_norm": 0.1115,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 226
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0422,
+          "surprise_norm": 0.0284,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         },
         {
           "hub_id": "hub_air_asiapac",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0171,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         }
@@ -193,15 +193,15 @@
       "linked_hubs": [
         {
           "hub_id": "hub_wildfire_global",
-          "verdict": "VETO",
-          "surprise_norm": 0.162,
+          "verdict": "CALM",
+          "surprise_norm": 0.1209,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 116
         },
         {
           "hub_id": "hub_fire_volcano_sat",
           "verdict": "CALM",
-          "surprise_norm": 0.0236,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 278
         }
@@ -282,7 +282,7 @@
         {
           "hub_id": "hub_net_bgp_backbone",
           "verdict": "CALM",
-          "surprise_norm": 0.0317,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 57
         },
@@ -295,15 +295,15 @@
         },
         {
           "hub_id": "hub_grid_namer",
-          "verdict": "VETO",
-          "surprise_norm": 0.12,
+          "verdict": "CALM",
+          "surprise_norm": 0.0571,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0754,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         }
