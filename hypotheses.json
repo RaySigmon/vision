@@ -11,7 +11,7 @@
       "status": "ACTIVE MONITORING",
       "prospective_anomaly_count": 0,
       "verified_hit_count": 0,
-      "research_note_count": 0,
+      "research_note_count": 1,
       "registration_seq_id": 38,
       "registered_utc": 1798604814,
       "anchor_entry_sha256": "7ac53b50e006ac93ad0a5df8001efe6584c83a2ab04d4a59d5ed8e1ca623a656",
