@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "head_seq_id": 43,
-  "head_entry_sha256": "22318bb2a0dc6699de278b8b4d65373d5de39d524cf9e5d4ed95b820b881e98d",
+  "head_seq_id": 44,
+  "head_entry_sha256": "5313ce992d98486b713d266209ebaa72d7739dd19646ef9d0595c4058ad32346",
   "hypotheses": [
     {
       "hypothesis_id": "H-01",
@@ -19,15 +19,15 @@
       "linked_hubs": [
         {
           "hub_id": "hub_space_l1_magnetosphere",
-          "verdict": "VETO",
-          "surprise_norm": 0.172,
+          "verdict": "CALM",
+          "surprise_norm": 0.0754,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 24
         },
         {
           "hub_id": "hub_geomag_ground",
           "verdict": "CALM",
-          "surprise_norm": 0.033,
+          "surprise_norm": 0.1009,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 16
         },
@@ -40,22 +40,22 @@
         },
         {
           "hub_id": "hub_grid_namer",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.1405,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0063,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         },
         {
           "hub_id": "hub_air_europe",
-          "verdict": "VETO",
-          "surprise_norm": 0.279,
+          "verdict": "CALM",
+          "surprise_norm": 0.059,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         }
@@ -85,14 +85,14 @@
         {
           "hub_id": "hub_seismic_ring_west",
           "verdict": "CALM",
-          "surprise_norm": 0.1,
+          "surprise_norm": 0.0256,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
         {
           "hub_id": "hub_seismic_ring_east",
           "verdict": "CALM",
-          "surprise_norm": 0.0765,
+          "surprise_norm": 0.0812,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
@@ -106,7 +106,7 @@
         {
           "hub_id": "hub_coastal_surge",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0875,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 273
         }
@@ -136,7 +136,7 @@
         {
           "hub_id": "hub_ocean_natl_eu",
           "verdict": "CALM",
-          "surprise_norm": 0.0728,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 270
         },
@@ -150,7 +150,7 @@
         {
           "hub_id": "hub_coastal_surge",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0875,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 273
         },
@@ -163,15 +163,15 @@
         },
         {
           "hub_id": "hub_air_europe",
-          "verdict": "VETO",
-          "surprise_norm": 0.279,
+          "verdict": "CALM",
+          "surprise_norm": 0.059,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         },
         {
           "hub_id": "hub_air_asiapac",
-          "verdict": "VETO",
-          "surprise_norm": 0.0942,
+          "verdict": "CALM",
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         }
@@ -182,8 +182,8 @@
       "title": "Satellite Radiative Power + Sub-Hourly Vapor-Pressure-Deficit (VPD) Wildfire Blowup Warning",
       "domain_chain": "Sub-Hourly VPD/Gust Shear -> VIIRS Satellite FRP & Volcano Arcs",
       "statement": "Combining sub-hourly tropospheric VPD + dry-gust shear (hub_wildfire_global) with global VIIRS satellite radiative hotspot clusters (hub_fire_volcano_sat) will flag rapid wildfire intensification ahead of official UN GDACS / NIFC emergency perimeter escalations.",
-      "status": "ACTIVE MONITORING",
-      "prospective_anomaly_count": 0,
+      "status": "CANDIDATE PRECURSOR LOGGED",
+      "prospective_anomaly_count": 2,
       "verified_hit_count": 0,
       "research_note_count": 0,
       "registration_seq_id": 38,
@@ -194,14 +194,14 @@
         {
           "hub_id": "hub_wildfire_global",
           "verdict": "CALM",
-          "surprise_norm": 0.0871,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 116
         },
         {
           "hub_id": "hub_fire_volcano_sat",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 1.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 278
         }
@@ -224,7 +224,7 @@
         {
           "hub_id": "hub_hydro_west",
           "verdict": "CALM",
-          "surprise_norm": 0.0012,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 197
         },
@@ -238,7 +238,7 @@
         {
           "hub_id": "hub_hydro_east",
           "verdict": "CALM",
-          "surprise_norm": 0.0012,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 212
         },
@@ -270,8 +270,8 @@
       "title": "Physical Hazard-to-Global Internet Backbone & Telecom Outage Coupling",
       "domain_chain": "Earth/Grid Stress -> Multi-Collector RIPE RIS BGP + CAIDA IODA",
       "statement": "Severe geophysical, weather, and regional grid events will manifest as measurable multi-collector BGP control-plane churn (hub_net_bgp_backbone) and IODA connectivity drops (hub_net_ioda_outages) minutes ahead of public downtime reports, while routine single-peer BGP flapping triggers 0 false global Meta-VETOs.",
-      "status": "ACTIVE MONITORING",
-      "prospective_anomaly_count": 0,
+      "status": "CANDIDATE PRECURSOR LOGGED",
+      "prospective_anomaly_count": 1,
       "verified_hit_count": 0,
       "research_note_count": 0,
       "registration_seq_id": 38,
@@ -282,7 +282,7 @@
         {
           "hub_id": "hub_net_bgp_backbone",
           "verdict": "VETO",
-          "surprise_norm": 0.1484,
+          "surprise_norm": 0.3877,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 57
         },
@@ -295,15 +295,15 @@
         },
         {
           "hub_id": "hub_grid_namer",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.1405,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0063,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         }
