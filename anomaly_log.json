@@ -1,12 +1,50 @@
 {
   "schema_version": 1,
-  "head_seq_id": 49,
-  "head_entry_sha256": "1970add1e55e7a5b43cb95988c1e9df276fe5e5daddfee5fad4d47d60e020f74",
-  "total_entries": 22,
+  "head_seq_id": 50,
+  "head_entry_sha256": "dc5f27c63f3c233a44b4d9c2d562fb0ef6531739b221efd0e6cbc8457727ec78",
+  "total_entries": 23,
   "research_note_count": 1,
   "prospective_match_count": 0,
-  "auto_anomaly_count": 21,
+  "auto_anomaly_count": 22,
   "entries": [
+    {
+      "event_id": "AUTO:50:meta_sable_global",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 50,
+      "observed_utc": 1798614919,
+      "entry_sha256": "dc5f27c63f3c233a44b4d9c2d562fb0ef6531739b221efd0e6cbc8457727ec78",
+      "hub_id": "meta_sable_global",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[GLOBAL META — BLOCK 50]",
+      "verdict": "VETO",
+      "excess_surprise": 0.2314,
+      "hypothesis_id": "H-01",
+      "title": "Global Meta-Arbiter VETO (surp=0.2314, seq=50)",
+      "note": "Central meta_sable_global registered VETO across 4715 active leaves (decoup=0.0105); lead hub=hub_space_l1_magnetosphere.",
+      "top_drivers": [
+        {
+          "leaf_id": "hub_space_l1_magnetosphere",
+          "verdict": "VETO",
+          "surprise_norm": 0.2938,
+          "raw_delta_summary": "L1 leaves=24 decoup=0.011 [CALIBRATING]"
+        },
+        {
+          "leaf_id": "hub_air_latam",
+          "verdict": "VETO",
+          "surprise_norm": 0.2849,
+          "raw_delta_summary": "L3 leaves=140 decoup=0.000 [CALIBRATING]"
+        },
+        {
+          "leaf_id": "hub_air_asiapac",
+          "verdict": "VETO",
+          "surprise_norm": 0.2759,
+          "raw_delta_summary": "L3 leaves=170 decoup=0.000 [CALIBRATING]"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "9b60050fc1b7f8982c13ce0ce8f9cb5669006455108e3d86af3d443da584d559"
+    },
     {
       "event_id": "AUTO:48:hub_iono_equatorial",
       "entry_kind": "AUTO_ANOMALY",
