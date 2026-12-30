@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "head_seq_id": 45,
-  "head_entry_sha256": "a241e18a00662ee61778da26d3862e94ac33389e57b1c3490f92b98a0759b85d",
+  "head_seq_id": 46,
+  "head_entry_sha256": "94bd4f39b1c6bdada5d376e9d5a58cbcd100d8aeff1fffe71a3c0d97ff161c8d",
   "hypotheses": [
     {
       "hypothesis_id": "H-01",
       "title": "Deep-Space-to-Power-Grid & Polar-Aviation Cascade",
       "domain_chain": "L1 -> Ionosphere -> Ground Geomag -> Grid/ATC",
       "statement": "Coupled L1 southward Bz flips, D-RAP polar HF absorption, and ground |dB/dt| spikes (hub_geomag_ground) will flag regional power-grid frequency/reserve stress (hub_grid_namer, hub_grid_europe) and high-latitude aviation disruptions 30-90 minutes before isolated single-domain thresholds fire.",
-      "status": "ACTIVE MONITORING",
-      "prospective_anomaly_count": 0,
+      "status": "CANDIDATE PRECURSOR LOGGED",
+      "prospective_anomaly_count": 2,
       "verified_hit_count": 0,
       "research_note_count": 1,
       "registration_seq_id": 38,
@@ -20,14 +20,14 @@
         {
           "hub_id": "hub_space_l1_magnetosphere",
           "verdict": "CALM",
-          "surprise_norm": 0.0757,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 24
         },
         {
           "hub_id": "hub_geomag_ground",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0445,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 16
         },
@@ -40,22 +40,22 @@
         },
         {
           "hub_id": "hub_grid_namer",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.4116,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
-          "verdict": "VETO",
-          "surprise_norm": 0.1561,
+          "verdict": "CALM",
+          "surprise_norm": 0.0532,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.11,
+          "surprise_norm": 0.0413,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         }
@@ -85,14 +85,14 @@
         {
           "hub_id": "hub_seismic_ring_west",
           "verdict": "CALM",
-          "surprise_norm": 0.0012,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
         {
           "hub_id": "hub_seismic_ring_east",
-          "verdict": "VETO",
-          "surprise_norm": 0.1472,
+          "verdict": "CALM",
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
@@ -118,7 +118,7 @@
       "domain_chain": "Offshore Buoys -> Coastal Surge -> Global Air-Cargo Superhubs",
       "statement": "Coupled offshore buoy swell-period acceleration and barometric pressure drops will precede coastal storm-surge residual spikes (hub_coastal_surge) and international air-freight/canal disruptions by 2-8 hours.",
       "status": "CANDIDATE PRECURSOR LOGGED",
-      "prospective_anomaly_count": 4,
+      "prospective_anomaly_count": 5,
       "verified_hit_count": 0,
       "research_note_count": 0,
       "registration_seq_id": 38,
@@ -136,7 +136,7 @@
         {
           "hub_id": "hub_ocean_natl_eu",
           "verdict": "CALM",
-          "surprise_norm": 0.0785,
+          "surprise_norm": 0.0015,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 270
         },
@@ -156,22 +156,22 @@
         },
         {
           "hub_id": "hub_air_namer",
-          "verdict": "VETO",
-          "surprise_norm": 0.1872,
+          "verdict": "CALM",
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 226
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.11,
+          "surprise_norm": 0.0413,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         },
         {
           "hub_id": "hub_air_asiapac",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.3172,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         }
@@ -193,15 +193,15 @@
       "linked_hubs": [
         {
           "hub_id": "hub_wildfire_global",
-          "verdict": "VETO",
-          "surprise_norm": 0.1742,
+          "verdict": "CALM",
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 116
         },
         {
           "hub_id": "hub_fire_volcano_sat",
-          "verdict": "VETO",
-          "surprise_norm": 0.1532,
+          "verdict": "CALM",
+          "surprise_norm": 0.0604,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 278
         }
@@ -282,28 +282,28 @@
         {
           "hub_id": "hub_net_bgp_backbone",
           "verdict": "CALM",
-          "surprise_norm": 0.0449,
+          "surprise_norm": 0.0305,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 57
         },
         {
           "hub_id": "hub_net_ioda_outages",
           "verdict": "CALM",
-          "surprise_norm": 0.0769,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 55
         },
         {
           "hub_id": "hub_grid_namer",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.4116,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
-          "verdict": "VETO",
-          "surprise_norm": 0.1561,
+          "verdict": "CALM",
+          "surprise_norm": 0.0532,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         }
