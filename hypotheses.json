@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "head_seq_id": 50,
-  "head_entry_sha256": "dc5f27c63f3c233a44b4d9c2d562fb0ef6531739b221efd0e6cbc8457727ec78",
+  "head_seq_id": 51,
+  "head_entry_sha256": "f9e6514e0bdf80754141174b1e809002d808f2f128ad625c30ded000b6575005",
   "hypotheses": [
     {
       "hypothesis_id": "H-01",
@@ -19,15 +19,15 @@
       "linked_hubs": [
         {
           "hub_id": "hub_space_l1_magnetosphere",
-          "verdict": "VETO",
-          "surprise_norm": 0.2938,
+          "verdict": "CALM",
+          "surprise_norm": 0.0711,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 24
         },
         {
           "hub_id": "hub_geomag_ground",
           "verdict": "CALM",
-          "surprise_norm": 0.0495,
+          "surprise_norm": 0.0432,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 16
         },
@@ -40,15 +40,15 @@
         },
         {
           "hub_id": "hub_grid_namer",
-          "verdict": "VETO",
-          "surprise_norm": 0.146,
+          "verdict": "CALM",
+          "surprise_norm": 0.0169,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0709,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         },
@@ -92,7 +92,7 @@
         {
           "hub_id": "hub_seismic_ring_east",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0132,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
@@ -157,7 +157,7 @@
         {
           "hub_id": "hub_air_namer",
           "verdict": "CALM",
-          "surprise_norm": 0.0003,
+          "surprise_norm": 0.0983,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 226
         },
@@ -170,8 +170,8 @@
         },
         {
           "hub_id": "hub_air_asiapac",
-          "verdict": "VETO",
-          "surprise_norm": 0.2759,
+          "verdict": "CALM",
+          "surprise_norm": 0.0654,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         }
@@ -193,15 +193,15 @@
       "linked_hubs": [
         {
           "hub_id": "hub_wildfire_global",
-          "verdict": "CALM",
-          "surprise_norm": 0.0518,
+          "verdict": "VETO",
+          "surprise_norm": 0.1129,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 116
         },
         {
           "hub_id": "hub_fire_volcano_sat",
-          "verdict": "VETO",
-          "surprise_norm": 0.0814,
+          "verdict": "CALM",
+          "surprise_norm": 0.1018,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 278
         }
@@ -282,28 +282,28 @@
         {
           "hub_id": "hub_net_bgp_backbone",
           "verdict": "CALM",
-          "surprise_norm": 0.0411,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 57
         },
         {
           "hub_id": "hub_net_ioda_outages",
           "verdict": "CALM",
-          "surprise_norm": 0.0659,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 55
         },
         {
           "hub_id": "hub_grid_namer",
-          "verdict": "VETO",
-          "surprise_norm": 0.146,
+          "verdict": "CALM",
+          "surprise_norm": 0.0169,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0709,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         }
