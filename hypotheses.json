@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "head_seq_id": 48,
-  "head_entry_sha256": "c4b85296c1061bafac0b7d31e30df402ce00ab29c28850a1525e3b247c38ab5a",
+  "head_seq_id": 49,
+  "head_entry_sha256": "1970add1e55e7a5b43cb95988c1e9df276fe5e5daddfee5fad4d47d60e020f74",
   "hypotheses": [
     {
       "hypothesis_id": "H-01",
@@ -20,42 +20,42 @@
         {
           "hub_id": "hub_space_l1_magnetosphere",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0255,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 24
         },
         {
           "hub_id": "hub_geomag_ground",
           "verdict": "CALM",
-          "surprise_norm": 0.0022,
+          "surprise_norm": 0.0239,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 16
         },
         {
           "hub_id": "hub_iono_north",
-          "verdict": "VETO",
-          "surprise_norm": 0.3773,
+          "verdict": "CALM",
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 24
         },
         {
           "hub_id": "hub_grid_namer",
           "verdict": "CALM",
-          "surprise_norm": 0.0571,
+          "surprise_norm": 0.0214,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0799,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0284,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         }
@@ -78,7 +78,7 @@
         {
           "hub_id": "hub_abyssal_dart",
           "verdict": "VETO",
-          "surprise_norm": 0.2887,
+          "surprise_norm": 0.1722,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 12
         },
@@ -129,7 +129,7 @@
         {
           "hub_id": "hub_ocean_npac",
           "verdict": "CALM",
-          "surprise_norm": 0.0599,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 230
         },
@@ -156,22 +156,22 @@
         },
         {
           "hub_id": "hub_air_namer",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.1772,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 226
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0284,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         },
         {
           "hub_id": "hub_air_asiapac",
           "verdict": "CALM",
-          "surprise_norm": 0.0171,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         }
@@ -193,8 +193,8 @@
       "linked_hubs": [
         {
           "hub_id": "hub_wildfire_global",
-          "verdict": "CALM",
-          "surprise_norm": 0.1209,
+          "verdict": "VETO",
+          "surprise_norm": 0.1633,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 116
         },
@@ -289,21 +289,21 @@
         {
           "hub_id": "hub_net_ioda_outages",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.1272,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 55
         },
         {
           "hub_id": "hub_grid_namer",
           "verdict": "CALM",
-          "surprise_norm": 0.0571,
+          "surprise_norm": 0.0214,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0799,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         }
