@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "head_seq_id": 46,
-  "head_entry_sha256": "94bd4f39b1c6bdada5d376e9d5a58cbcd100d8aeff1fffe71a3c0d97ff161c8d",
+  "head_seq_id": 47,
+  "head_entry_sha256": "4caea8eb28139be31f7348d1097f9000a73fe3b30bead937efe8959021b20f8d",
   "hypotheses": [
     {
       "hypothesis_id": "H-01",
@@ -27,7 +27,7 @@
         {
           "hub_id": "hub_geomag_ground",
           "verdict": "CALM",
-          "surprise_norm": 0.0445,
+          "surprise_norm": 0.0022,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 16
         },
@@ -41,21 +41,21 @@
         {
           "hub_id": "hub_grid_namer",
           "verdict": "VETO",
-          "surprise_norm": 0.4116,
+          "surprise_norm": 0.12,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0532,
+          "surprise_norm": 0.0754,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0413,
+          "surprise_norm": 0.0422,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         }
@@ -67,7 +67,7 @@
       "domain_chain": "Abyssal 12-DART -> Plate-Boundary Seismic -> Coastal Surge",
       "statement": "Cross-coupling 12 deep-ocean DART bottom-pressure recorders (-2,770 m to -5,805 m) with plate-boundary seismic zones and coastal surge gauges will isolate unilateral sensor/mooring spikes (0 false global Meta-VETOs) while surfacing real basin-wide acoustic/barometric/tsunami waves on initial arrival.",
       "status": "CANDIDATE PRECURSOR LOGGED",
-      "prospective_anomaly_count": 1,
+      "prospective_anomaly_count": 3,
       "verified_hit_count": 0,
       "research_note_count": 0,
       "registration_seq_id": 38,
@@ -77,8 +77,8 @@
       "linked_hubs": [
         {
           "hub_id": "hub_abyssal_dart",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.3602,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 12
         },
@@ -136,7 +136,7 @@
         {
           "hub_id": "hub_ocean_natl_eu",
           "verdict": "CALM",
-          "surprise_norm": 0.0015,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 270
         },
@@ -157,21 +157,21 @@
         {
           "hub_id": "hub_air_namer",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.1115,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 226
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0413,
+          "surprise_norm": 0.0422,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         },
         {
           "hub_id": "hub_air_asiapac",
-          "verdict": "VETO",
-          "surprise_norm": 0.3172,
+          "verdict": "CALM",
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         }
@@ -193,15 +193,15 @@
       "linked_hubs": [
         {
           "hub_id": "hub_wildfire_global",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.162,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 116
         },
         {
           "hub_id": "hub_fire_volcano_sat",
           "verdict": "CALM",
-          "surprise_norm": 0.0604,
+          "surprise_norm": 0.0236,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 278
         }
@@ -282,7 +282,7 @@
         {
           "hub_id": "hub_net_bgp_backbone",
           "verdict": "CALM",
-          "surprise_norm": 0.0305,
+          "surprise_norm": 0.0317,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 57
         },
@@ -296,14 +296,14 @@
         {
           "hub_id": "hub_grid_namer",
           "verdict": "VETO",
-          "surprise_norm": 0.4116,
+          "surprise_norm": 0.12,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 22
         },
         {
           "hub_id": "hub_grid_europe",
           "verdict": "CALM",
-          "surprise_norm": 0.0532,
+          "surprise_norm": 0.0754,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 34
         }
