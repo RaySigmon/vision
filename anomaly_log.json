@@ -1,12 +1,88 @@
 {
   "schema_version": 1,
-  "head_seq_id": 41,
-  "head_entry_sha256": "07b284ad1b1a969a1c4406d66625ae10c6a39f554a324020cd6814d1a963df97",
-  "total_entries": 8,
+  "head_seq_id": 42,
+  "head_entry_sha256": "4c1c94062a5adfe301aa04cb940eda9f618022dd6324a82f190d0f73a9399b62",
+  "total_entries": 10,
   "research_note_count": 1,
   "prospective_match_count": 0,
-  "auto_anomaly_count": 7,
+  "auto_anomaly_count": 9,
   "entries": [
+    {
+      "event_id": "AUTO:42:hub_air_latam",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 42,
+      "observed_utc": 1798607716,
+      "entry_sha256": "4c1c94062a5adfe301aa04cb940eda9f618022dd6324a82f190d0f73a9399b62",
+      "hub_id": "hub_air_latam",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[CALIBRATING — WARMUP TICK 25/192]",
+      "verdict": "VETO",
+      "excess_surprise": 1.0,
+      "hypothesis_id": "H-03",
+      "title": "hub_air_latam VETO (surp=1.0000) [CALIBRATING — WARMUP TICK 25/192]",
+      "note": "L3 hub hub_air_latam recorded VETO with excess_surprise=1.0000, decoupling=0.0144, reporting=140/quarantined=47; top driver leaf_metar_saar.",
+      "top_drivers": [
+        {
+          "leaf_id": "leaf_metar_saar",
+          "verdict": "VETO",
+          "surprise_norm": 1.0,
+          "raw_delta_summary": "c0=0.184 c1=0.000 c2=4.000 c3=10.000 (innov=+0.127)"
+        },
+        {
+          "leaf_id": "leaf_metar_sare",
+          "verdict": "VETO",
+          "surprise_norm": 1.0,
+          "raw_delta_summary": "c0=0.194 c1=0.000 c2=12.000 c3=10.000 (innov=+0.078)"
+        },
+        {
+          "leaf_id": "leaf_metar_mpbo",
+          "verdict": "VETO",
+          "surprise_norm": 0.9254,
+          "raw_delta_summary": "c0=0.581 c1=0.000 c2=4.000 c3=10.000 (innov=+0.167)"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "62ea361ce2e1691c6d3ee9124327dd0de1216778427cf0555d36fa84124255ff"
+    },
+    {
+      "event_id": "AUTO:42:hub_air_mena_suez",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 42,
+      "observed_utc": 1798607716,
+      "entry_sha256": "4c1c94062a5adfe301aa04cb940eda9f618022dd6324a82f190d0f73a9399b62",
+      "hub_id": "hub_air_mena_suez",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[CALIBRATING — WARMUP TICK 25/192]",
+      "verdict": "VETO",
+      "excess_surprise": 0.8762,
+      "hypothesis_id": "H-03",
+      "title": "hub_air_mena_suez VETO (surp=0.8762) [CALIBRATING — WARMUP TICK 25/192]",
+      "note": "L3 hub hub_air_mena_suez recorded VETO with excess_surprise=0.8762, decoupling=0.0131, reporting=125/quarantined=25; top driver leaf_metar_daav.",
+      "top_drivers": [
+        {
+          "leaf_id": "leaf_metar_daav",
+          "verdict": "VETO",
+          "surprise_norm": 0.9254,
+          "raw_delta_summary": "c0=0.075 c1=0.000 c2=4.000 c3=10.000 (innov=+0.202)"
+        },
+        {
+          "leaf_id": "leaf_metar_drrn",
+          "verdict": "VETO",
+          "surprise_norm": 0.9254,
+          "raw_delta_summary": "c0=2.117 c1=0.000 c2=9.000 c3=10.000 (innov=+0.141)"
+        },
+        {
+          "leaf_id": "leaf_metar_fhaw",
+          "verdict": "VETO",
+          "surprise_norm": 0.9254,
+          "raw_delta_summary": "c0=0.829 c1=0.000 c2=9.000 c3=10.000 (innov=+0.111)"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "6a108660029c74aa242803250862d41e1ad8a035ceb63c2bdbdf1ed63bb7ce63"
+    },
     {
       "event_id": "AUTO:41:hub_air_europe",
       "entry_kind": "AUTO_ANOMALY",
