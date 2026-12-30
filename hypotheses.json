@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "head_seq_id": 38,
-  "head_entry_sha256": "7ac53b50e006ac93ad0a5df8001efe6584c83a2ab04d4a59d5ed8e1ca623a656",
+  "head_seq_id": 39,
+  "head_entry_sha256": "82d72261d56c6a838b756403c1eb3e2b510c2f683dc707fcee6cc1fb64daa056",
   "hypotheses": [
     {
       "hypothesis_id": "H-01",
@@ -20,7 +20,7 @@
         {
           "hub_id": "hub_space_l1_magnetosphere",
           "verdict": "CALM",
-          "surprise_norm": 0.0356,
+          "surprise_norm": 0.0393,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 24
         },
@@ -55,7 +55,7 @@
         {
           "hub_id": "hub_air_europe",
           "verdict": "VETO",
-          "surprise_norm": 0.1597,
+          "surprise_norm": 0.1127,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         }
@@ -78,21 +78,21 @@
         {
           "hub_id": "hub_abyssal_dart",
           "verdict": "CALM",
-          "surprise_norm": 0.0033,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 12
         },
         {
           "hub_id": "hub_seismic_ring_west",
           "verdict": "CALM",
-          "surprise_norm": 0.0784,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
         {
           "hub_id": "hub_seismic_ring_east",
           "verdict": "CALM",
-          "surprise_norm": 0.0787,
+          "surprise_norm": 0.0,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
@@ -106,7 +106,7 @@
         {
           "hub_id": "hub_coastal_surge",
           "verdict": "VETO",
-          "surprise_norm": 0.206,
+          "surprise_norm": 0.1006,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 273
         }
@@ -128,15 +128,15 @@
       "linked_hubs": [
         {
           "hub_id": "hub_ocean_npac",
-          "verdict": "VETO",
-          "surprise_norm": 0.175,
+          "verdict": "CALM",
+          "surprise_norm": 0.0686,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 230
         },
         {
           "hub_id": "hub_ocean_natl_eu",
-          "verdict": "VETO",
-          "surprise_norm": 0.2003,
+          "verdict": "CALM",
+          "surprise_norm": 0.0835,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 270
         },
@@ -150,28 +150,28 @@
         {
           "hub_id": "hub_coastal_surge",
           "verdict": "VETO",
-          "surprise_norm": 0.206,
+          "surprise_norm": 0.1006,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 273
         },
         {
           "hub_id": "hub_air_namer",
-          "verdict": "VETO",
-          "surprise_norm": 0.2348,
+          "verdict": "CALM",
+          "surprise_norm": 0.1055,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 226
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "VETO",
-          "surprise_norm": 0.1597,
+          "surprise_norm": 0.1127,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         },
         {
           "hub_id": "hub_air_asiapac",
           "verdict": "VETO",
-          "surprise_norm": 0.1131,
+          "surprise_norm": 0.0985,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         }
@@ -194,7 +194,7 @@
         {
           "hub_id": "hub_wildfire_global",
           "verdict": "VETO",
-          "surprise_norm": 0.1275,
+          "surprise_norm": 0.0553,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 116
         },
@@ -224,21 +224,21 @@
         {
           "hub_id": "hub_hydro_west",
           "verdict": "VETO",
-          "surprise_norm": 0.5207,
+          "surprise_norm": 0.2004,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 197
         },
         {
           "hub_id": "hub_hydro_central",
-          "verdict": "VETO",
-          "surprise_norm": 0.3313,
+          "verdict": "CALM",
+          "surprise_norm": 0.104,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 211
         },
         {
           "hub_id": "hub_hydro_east",
           "verdict": "VETO",
-          "surprise_norm": 0.5207,
+          "surprise_norm": 0.2004,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 212
         },
@@ -282,7 +282,7 @@
         {
           "hub_id": "hub_net_bgp_backbone",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0575,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 57
         },
