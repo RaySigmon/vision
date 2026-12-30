@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "head_seq_id": 38,
+  "head_entry_sha256": "7ac53b50e006ac93ad0a5df8001efe6584c83a2ab04d4a59d5ed8e1ca623a656",
+  "total_entries": 4,
+  "research_note_count": 0,
+  "prospective_match_count": 0,
+  "auto_anomaly_count": 4,
+  "entries": [
+    {
+      "event_id": "AUTO:38:hub_hydro_central",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 38,
+      "observed_utc": 1798604814,
+      "entry_sha256": "7ac53b50e006ac93ad0a5df8001efe6584c83a2ab04d4a59d5ed8e1ca623a656",
+      "hub_id": "hub_hydro_central",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[CALIBRATING — WARMUP TICK 38/192]",
+      "verdict": "VETO",
+      "excess_surprise": 0.3313,
+      "hypothesis_id": "H-05",
+      "title": "hub_hydro_central VETO (surp=0.3313) [CALIBRATING — WARMUP TICK 38/192]",
+      "note": "L6 hub hub_hydro_central recorded VETO with excess_surprise=0.3313, decoupling=0.0000, reporting=211/quarantined=3; top driver leaf_usgs_02433151.",
+      "top_drivers": [
+        {
+          "leaf_id": "leaf_usgs_02433151",
+          "verdict": "VETO",
+          "surprise_norm": 0.1748,
+          "raw_delta_summary": "c0=2.931 c1=3.000 c2=0.000 c3=853.000 (innov=+0.000)"
+        },
+        {
+          "leaf_id": "usgs_seismic_central",
+          "verdict": "CALM",
+          "surprise_norm": 0.0689,
+          "raw_delta_summary": "c0=0.000 c1=0.000 c2=0.000 c3=4.000 (innov=-0.152)"
+        },
+        {
+          "leaf_id": "leaf_usgs_08072500",
+          "verdict": "CALM",
+          "surprise_norm": 0.0584,
+          "raw_delta_summary": "c0=1.873 c1=3.000 c2=0.430 c3=74.700 (innov=+0.000)"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "c540e0261482b6e8ec200b5e0e281f0e6c0d6e1fab128ba39d7a7c57cb0df5d0"
+    },
+    {
+      "event_id": "AUTO:38:hub_hydro_east",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 38,
+      "observed_utc": 1798604814,
+      "entry_sha256": "7ac53b50e006ac93ad0a5df8001efe6584c83a2ab04d4a59d5ed8e1ca623a656",
+      "hub_id": "hub_hydro_east",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[CALIBRATING — WARMUP TICK 38/192]",
+      "verdict": "VETO",
+      "excess_surprise": 0.5207,
+      "hypothesis_id": "H-05",
+      "title": "hub_hydro_east VETO (surp=0.5207) [CALIBRATING — WARMUP TICK 38/192]",
+      "note": "L6 hub hub_hydro_east recorded VETO with excess_surprise=0.5207, decoupling=0.0148, reporting=212/quarantined=5; top driver usgs_seismic_global.",
+      "top_drivers": [
+        {
+          "leaf_id": "usgs_seismic_global",
+          "verdict": "VETO",
+          "surprise_norm": 0.3263,
+          "raw_delta_summary": "c0=195.000 c1=5.300 c2=0.641 c3=13.263 (innov=+0.150)"
+        },
+        {
+          "leaf_id": "leaf_usgs_04273800",
+          "verdict": "VETO",
+          "surprise_norm": 0.2007,
+          "raw_delta_summary": "c0=2.675 c1=3.000 c2=0.189 c3=473.000 (innov=+0.000)"
+        },
+        {
+          "leaf_id": "leaf_usgs_04191500",
+          "verdict": "CALM",
+          "surprise_norm": 0.0924,
+          "raw_delta_summary": "c0=3.090 c1=3.000 c2=0.114 c3=1230.000 (innov=+0.000)"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "6f9a012d6a858465e7bc861e82edc34015b95305cbfcf555d9961e965a4107b1"
+    },
+    {
+      "event_id": "AUTO:38:hub_hydro_west",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 38,
+      "observed_utc": 1798604814,
+      "entry_sha256": "7ac53b50e006ac93ad0a5df8001efe6584c83a2ab04d4a59d5ed8e1ca623a656",
+      "hub_id": "hub_hydro_west",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[CALIBRATING — WARMUP TICK 38/192]",
+      "verdict": "VETO",
+      "excess_surprise": 0.5207,
+      "hypothesis_id": "H-05",
+      "title": "hub_hydro_west VETO (surp=0.5207) [CALIBRATING — WARMUP TICK 38/192]",
+      "note": "L6 hub hub_hydro_west recorded VETO with excess_surprise=0.5207, decoupling=0.0148, reporting=197/quarantined=6; top driver leaf_usgs_09529420.",
+      "top_drivers": [
+        {
+          "leaf_id": "leaf_usgs_09529420",
+          "verdict": "VETO",
+          "surprise_norm": 0.5107,
+          "raw_delta_summary": "c0=0.830 c1=3.000 c2=0.464 c3=6.760 (innov=+0.000)"
+        },
+        {
+          "leaf_id": "leaf_usgs_11313315",
+          "verdict": "VETO",
+          "surprise_norm": 0.48,
+          "raw_delta_summary": "c0=-1.000 c1=3.000 c2=-0.705 c3=0.100 (innov=+0.000)"
+        },
+        {
+          "leaf_id": "leaf_usgs_11182500",
+          "verdict": "VETO",
+          "surprise_norm": 0.4313,
+          "raw_delta_summary": "c0=1.958 c1=3.000 c2=0.384 c3=90.800 (innov=+0.000)"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "02250762472e01f53a67d3ec722957881200cde1c3a6908648827af0143f323f"
+    },
+    {
+      "event_id": "AUTO:38:meta_sable_global",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 38,
+      "observed_utc": 1798604814,
+      "entry_sha256": "7ac53b50e006ac93ad0a5df8001efe6584c83a2ab04d4a59d5ed8e1ca623a656",
+      "hub_id": "meta_sable_global",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[GLOBAL META — BLOCK 38]",
+      "verdict": "VETO",
+      "excess_surprise": 0.2778,
+      "hypothesis_id": "H-05",
+      "title": "Global Meta-Arbiter VETO (surp=0.2778, seq=38)",
+      "note": "Central meta_sable_global registered VETO across 4574 active leaves (decoup=0.0148); lead hub=hub_hydro_east.",
+      "top_drivers": [
+        {
+          "leaf_id": "hub_hydro_east",
+          "verdict": "VETO",
+          "surprise_norm": 0.5207,
+          "raw_delta_summary": "L6 leaves=212 decoup=0.015 [CALIBRATING]"
+        },
+        {
+          "leaf_id": "hub_hydro_west",
+          "verdict": "VETO",
+          "surprise_norm": 0.5207,
+          "raw_delta_summary": "L6 leaves=197 decoup=0.015 [CALIBRATING]"
+        },
+        {
+          "leaf_id": "hub_hydro_central",
+          "verdict": "VETO",
+          "surprise_norm": 0.3313,
+          "raw_delta_summary": "L6 leaves=211 decoup=0.000 [CALIBRATING]"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "2e60998c65a5a5b41ac1b52a1a04f1562919b8cfcddaeedb9dd51c4e66ce48b5"
+    }
+  ]
+}

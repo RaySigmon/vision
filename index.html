@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Project V.I.S.I.O.N. — 4,500+-Node Global Planetary &amp; Infrastructure Observatory | Alpha Research Labs</title>
+<style>
+:root{--bg:#050811;--panel:#0c1324;--panel2:#111c33;--border:#1e2f52;--text:#e8f0fe;--muted:#8a9ec2;--cyan:#38bdf8;--emerald:#10b981;--amber:#f59e0b;--red:#ef4444;--purple:#a78bfa;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% -10%,#102244 0%,var(--bg) 52%);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.45;min-height:100vh;-webkit-text-size-adjust:100%}
+.wrap{max-width:1420px;margin:0 auto;padding:12px 14px 42px}
+header.pulse{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:rgba(12,19,36,.94);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:12px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.brand h1{font-size:16px;letter-spacing:.07em;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.brand .sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.dot-live{width:10px;height:10px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);display:inline-block;flex-shrink:0}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kpi{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;min-width:106px}
+.kpi .lbl{font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.kpi .val{font-family:var(--mono);font-size:13px;font-weight:700;color:#fff;margin-top:1px}
+nav.mnav{position:sticky;top:6px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:6px;background:rgba(8,13,26,.94);border:1px solid var(--border);border-radius:10px;margin-bottom:12px;backdrop-filter:blur(8px);-webkit-overflow-scrolling:touch}
+nav.mnav button{flex:0 0 auto;background:var(--panel2);border:1px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+nav.mnav button.active{background:linear-gradient(135deg,#0369a1,#0284c7);color:#fff;border-color:#38bdf8}
+.pane{display:none}.pane.active{display:block}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.b-CALM,.b-LIVE,.b-HIT{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.45)}
+.b-SHIFT,.b-CAND{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.5)}
+.b-VETO{background:rgba(239,68,68,.2);color:#f87171;border:1px solid rgba(239,68,68,.55)}
+.b-GAP{background:rgba(148,163,184,.16);color:#cbd5e1;border:1px solid rgba(148,163,184,.4)}
+.b-CAL,.b-MON{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.38)}
+.b-NOTE{background:rgba(167,139,250,.18);color:#c4b5fd;border:1px solid rgba(167,139,250,.5)}
+.grid-main{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:980px){.grid-main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);margin-bottom:14px}
+.card h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.map-box{position:relative;background:#040812;border:1px solid #16233d;border-radius:8px;overflow:hidden}
+svg#worldMap{width:100%;height:auto;display:block}
+.hub-dot{cursor:pointer}.hub-dot:hover{filter:brightness(1.35)}
+.stack-list{display:flex;flex-direction:column;gap:7px}
+.layer-row{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--cyan);border-radius:7px;padding:8px 11px;cursor:pointer}
+.layer-row:hover,.layer-row.active{background:#162442;border-color:#38bdf8}
+.layer-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.layer-title{font-weight:700;font-size:12.5px;color:#fff}
+.layer-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.inspector{margin-top:10px;background:#09101f;border:1px solid #24385f;border-radius:8px;padding:11px}
+.insp-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.insp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}
+@media(max-width:640px){.insp-grid{grid-template-columns:repeat(2,1fr)}}
+.prog-bar{height:6px;background:#16233d;border-radius:4px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--emerald))}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tab{background:var(--panel2);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:6px;cursor:pointer;font-size:11.5px;font-weight:600}
+.tab.active{background:#162a4d;color:#fff;border-color:var(--cyan)}
+.hub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px}
+.hub-card{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px 11px;cursor:pointer}
+.hub-card:hover{border-color:var(--cyan)}
+.hub-card .hid{font-family:var(--mono);font-size:11.5px;font-weight:700;color:#fff}
+.hub-card .hdesc{font-size:11px;color:var(--muted);margin:4px 0 6px;min-height:28px}
+.hub-card .hstats{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:#cbd5e1}
+.hyp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+@media(max-width:640px){.hyp-grid{grid-template-columns:1fr}}
+.hyp-card{background:var(--panel2);border:1px solid var(--border);border-top:3px solid var(--cyan);border-radius:9px;padding:12px}
+.hyp-card .htop{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.hyp-card .htitle{font-size:13.5px;font-weight:700;color:#fff;margin-bottom:4px}
+.hyp-card .hchain{font-family:var(--mono);font-size:10.5px;color:#7dd3fc;margin-bottom:6px}
+.hyp-card .hstmt{font-size:12px;color:#cbd5e1;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.pill{background:#091020;border:1px solid #22365d;border-radius:6px;padding:2px 6px;font-family:var(--mono);font-size:10px;color:#cbd5e1}
+.hyp-foot{font-family:var(--mono);font-size:10px;color:var(--muted);border-top:1px solid #1b2c4c;padding-top:6px;word-break:break-all}
+.log-entry{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--cyan);border-radius:8px;padding:10px 12px;margin-bottom:9px}
+.log-entry.k-NOTE{border-left-color:var(--purple)}
+.log-entry.k-MATCH{border-left-color:var(--emerald)}
+.log-entry.k-AUTO{border-left-color:var(--amber)}
+.log-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:5px;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.log-title{font-weight:700;color:#fff;font-size:13px;margin-bottom:4px}
+.log-body{font-size:12px;color:#cbd5e1;margin-bottom:6px}
+.drivers{background:#070d1b;border:1px solid #1a2a47;border-radius:6px;padding:6px 8px;font-family:var(--mono);font-size:10.5px;color:#93c5fd;margin-bottom:6px}
+.grid-bot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:920px){.grid-bot{grid-template-columns:1fr}}
+.btn{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;border:none;border-radius:7px;padding:9px 14px;font-weight:700;font-size:12px;letter-spacing:.04em;cursor:pointer;font-family:var(--mono)}
+.btn:hover{filter:brightness(1.12)}
+.verify-out{margin-top:9px;background:#050a14;border:1px solid var(--border);border-radius:7px;padding:10px 11px;font-family:var(--mono);font-size:11px;white-space:pre-wrap;color:#cbd5e1;max-height:240px;overflow:auto}
+.receipt{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--emerald);border-radius:8px;padding:9px 11px;margin-bottom:8px}
+.receipt-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:5px;font-family:var(--mono);font-size:10.5px}
+.empty-state{background:rgba(56,189,248,.07);border:1px dashed rgba(56,189,248,.35);border-radius:8px;padding:12px;font-size:12px;color:#bae6fd}
+.alert-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #16223b;font-size:11px;font-family:var(--mono)}
+.alert-row:last-child{border-bottom:none}
+footer.legal{margin-top:18px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:9px;padding:12px 14px;font-size:11.5px;color:#fde68a;line-height:1.5}
+footer.legal strong{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="pulse">
+    <div class="brand">
+      <h1><span class="dot-live" id="pulseDot"></span>PROJECT V.I.S.I.O.N. &mdash; PLANETARY &amp; INFRASTRUCTURE OBSERVATORY</h1>
+      <div class="sub">Alpha Research Labs &middot; 7-Layer Space-to-Grid/BGP Epistemic Mesh &middot; Cryptographic Research Log</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Meta-Arbiter</div><div class="val" id="kMeta">LOADING</div></div>
+      <div class="kpi"><div class="lbl">Active Nodes</div><div class="val" id="kSensors">--</div></div>
+      <div class="kpi"><div class="lbl">Hubs</div><div class="val" id="kHubs">--</div></div>
+      <div class="kpi"><div class="lbl">Sealed (UTC)</div><div class="val" id="kUtc">--</div></div>
+      <div class="kpi"><div class="lbl">Chain Head</div><div class="val" id="kHash">--</div></div>
+    </div>
+  </header>
+
+  <nav class="mnav" id="mainNav">
+    <button class="active" data-pane="pMap">Global Map &amp; 7 Layers</button>
+    <button data-pane="pHubs">32 Planetary Hubs</button>
+    <button data-pane="pHyp">Hypotheses (H-01..H-06)</button>
+    <button data-pane="pLog">Live Anomaly &amp; Field Notes</button>
+    <button data-pane="pVerify">WebCrypto Verify &amp; Receipts</button>
+  </nav>
+
+  <div class="pane active" id="pMap">
+    <div class="grid-main">
+      <section class="card">
+        <h2>
+          <span>Global 32-Hub Physical &amp; Infrastructure Map</span>
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--muted)" id="contSummary">7 Layers &middot; 6 Continents &middot; Power Grids &middot; BGP/IODA</span>
+        </h2>
+        <div class="map-box">
+          <svg id="worldMap" viewBox="0 0 1000 500" role="img" aria-label="Global 32-Hub Planetary Map">
+            <rect width="1000" height="500" fill="#040915"/>
+            <g stroke="#13223e" stroke-width="0.7" fill="none">
+              <line x1="0" y1="83" x2="1000" y2="83"/><line x1="0" y1="167" x2="1000" y2="167"/>
+              <line x1="0" y1="250" x2="1000" y2="250" stroke="#1e355e" stroke-dasharray="4 4"/>
+              <line x1="0" y1="333" x2="1000" y2="333"/><line x1="0" y1="417" x2="1000" y2="417"/>
+              <line x1="167" y1="0" x2="167" y2="500"/><line x1="333" y1="0" x2="333" y2="500"/>
+              <line x1="500" y1="0" x2="500" y2="500" stroke="#1e355e" stroke-dasharray="4 4"/>
+              <line x1="667" y1="0" x2="667" y2="500"/><line x1="833" y1="0" x2="833" y2="500"/>
+            </g>
+            <g fill="#101d36" stroke="#223861" stroke-width="1">
+              <path d="M55,70 L165,58 L255,72 L305,112 L272,155 L245,195 L220,218 L195,212 L162,175 L125,148 L92,115 Z"/>
+              <path d="M350,42 L435,38 L452,72 L405,105 L368,90 Z"/>
+              <path d="M262,226 L318,238 L368,282 L352,352 L316,425 L292,435 L278,365 L258,285 Z"/>
+              <path d="M465,75 L545,65 L615,82 L605,126 L560,145 L515,148 L475,132 L462,102 Z"/>
+              <path d="M468,162 L555,158 L610,192 L625,245 L590,322 L548,370 L512,352 L492,285 L455,230 Z"/>
+              <path d="M585,78 L735,66 L878,84 L895,128 L845,175 L792,205 L735,232 L688,215 L640,185 L602,155 Z"/>
+              <path d="M782,296 L875,294 L905,342 L882,395 L818,392 L778,354 Z"/>
+              <path d="M120,468 L880,468 L915,495 L85,495 Z"/>
+            </g>
+            <g id="sensorDots"></g>
+            <g id="hubMarkers"></g>
+          </svg>
+        </div>
+        <div class="inspector" id="hubInspector">
+          <div class="insp-head">
+            <div><strong id="inspTitle" style="font-family:var(--mono);color:#fff">Select any Planetary or Infrastructure Hub</strong> <span id="inspBadges"></span></div>
+            <span id="inspCoords" style="font-family:var(--mono);font-size:10.5px;color:var(--muted)"></span>
+          </div>
+          <div id="inspDesc" style="font-size:11.5px;color:var(--muted)">Tap a Hub node to inspect excess-surprise trajectory, decoupling ratio, active sensors, quarantined glitches, and 48h warmup status.</div>
+          <div class="insp-grid" id="inspStats"></div>
+          <div id="inspSparkWrap"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>7-Layer Physical-to-Infrastructure Stack</span>
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--muted)">+1.5M km &rarr; -5,885 m &rarr; Grids/BGP</span>
+        </h2>
+        <div class="stack-list" id="layerStack"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="pane" id="pHubs">
+    <section class="card">
+      <h2>
+        <span>32 Planetary &amp; Infrastructure Hubs &mdash; 48-Hour Diurnal Warmup Shield</span>
+        <span id="warmupCounts" style="font-family:var(--mono);font-size:10.5px;color:var(--muted)"></span>
+      </h2>
+      <div class="tabs" id="hubFilterTabs">
+        <button class="tab active" data-filter="ALL">All 32 Hubs</button>
+        <button class="tab" data-filter="L7">L7 Infrastructure (Grid/BGP/IODA)</button>
+        <button class="tab" data-filter="VERIFIED_LIVE">Verified Live (&ge; 192 ticks)</button>
+        <button class="tab" data-filter="CALIBRATING">Calibrating (&lt; 48h Warmup)</button>
+      </div>
+      <div class="hub-grid" id="hubGrid"></div>
+    </section>
+  </div>
+
+  <div class="pane" id="pHyp">
+    <section class="card">
+      <h2>
+        <span>Pre-Registered Falsifiable Scientific Hypotheses (H-01..H-06)</span>
+        <span id="hypAnchor" style="font-family:var(--mono);font-size:10.5px;color:var(--muted)">Sealed in SQLite SHA-256 Ledger</span>
+      </h2>
+      <div class="hyp-grid" id="hypGrid"></div>
+    </section>
+  </div>
+
+  <div class="pane" id="pLog">
+    <section class="card">
+      <h2>
+        <span>Sealed Live Anomaly &amp; Precursor Field Log</span>
+        <span id="logCounts" style="font-family:var(--mono);font-size:10.5px;color:var(--muted)"></span>
+      </h2>
+      <div class="tabs" id="logFilterTabs">
+        <button class="tab active" data-lfilter="ALL">All Entries</button>
+        <button class="tab" data-lfilter="RESEARCH_NOTE">Researcher Field Notes</button>
+        <button class="tab" data-lfilter="PROSPECTIVE_LEAD_MATCH">Prospective Lead Matches</button>
+        <button class="tab" data-lfilter="AUTO_ANOMALY">Auto Anomalies</button>
+      </div>
+      <div id="anomalyFeed"></div>
+    </section>
+  </div>
+
+  <div class="pane" id="pVerify">
+    <div class="grid-bot">
+      <section class="card">
+        <h2>
+          <span>Zero-Trust WebCrypto SHA-256 Chain &amp; Field Note Verifier</span>
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--muted)">WebCrypto API</span>
+        </h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:9px">
+          Audit every cryptographic block link (<code style="color:#bae6fd">chain_tail.json</code>) AND every tamper-evident research note digest (<code style="color:#bae6fd">note_sha256</code> in <code style="color:#bae6fd">anomaly_log.json</code>) locally inside your browser using native <code style="color:#bae6fd">crypto.subtle.digest("SHA-256")</code>.
+        </p>
+        <button class="btn" id="btnVerify">Verify Chain &amp; Field Notes in Browser</button>
+        <div class="verify-out" id="verifyOut">Ready. Tap above to verify every sealed block and field note locally.</div>
+      </section>
+
+      <section class="card">
+        <h2>
+          <span>Prospective Pre-Alert Receipts (Blind Official Oracles)</span>
+          <span id="oracleCounts" style="font-family:var(--mono);font-size:10.5px;color:var(--muted)"></span>
+        </h2>
+        <div id="receiptsBox"></div>
+        <div style="margin-top:11px">
+          <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:5px">Latest Blind Ground-Truth Alerts (UN GDACS, NWS, FAA, SWPC, USGS HANS, CAIDA IODA)</div>
+          <div id="oracleFeed"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="legal">
+    <strong>Alpha Research Labs &mdash; Experimental Multi-Domain Physical &amp; Infrastructure Precursor Research Observatory.</strong>
+    Powered by a single airlocked 8W ARM64 edge node (0 GPUs, 0 cloud databases). Advisory scientific research display only &mdash;
+    NOT an official life-safety evacuation, tsunami, wildfire, power-grid, or aviation-dispatch authority. Always follow official NWS, NOAA, FAA, GDACS, USGS, and emergency management directives.
+  </footer>
+</div>
+
+<script>
+// === ZERO-TRUST WEBCRYPTO SHA-256 CHAIN & FIELD NOTE VERIFIER (BROWSER + NODE.JS PARITY) ===
+async function sha256HexBrowser(text) {
+  const bytes = new TextEncoder().encode(text);
+  const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function verifyVisionChain(chainData) {
+  if (!chainData || !Array.isArray(chainData.blocks) || chainData.blocks.length === 0) {
+    return { valid: false, checked: 0, error: "chain_tail.json contains zero blocks" };
+  }
+  const blocks = chainData.blocks;
+  const genesisZero = "0".repeat(64);
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (i === 0 && b.seq_id === 1 && b.prev_entry_sha256 !== genesisZero) {
+      return { valid: false, checked: i, error: "Genesis seq_id=1 prev_entry_sha256 mismatch" };
+    }
+    if (i > 0) {
+      const prev = blocks[i - 1];
+      if (b.seq_id !== prev.seq_id + 1) {
+        return { valid: false, checked: i, error: `Non-monotonic seq_id at ${b.seq_id} (prev ${prev.seq_id})` };
+      }
+      if (b.prev_entry_sha256 !== prev.entry_sha256) {
+        return { valid: false, checked: i, error: `Broken chain link at seq_id=${b.seq_id}` };
+      }
+      if (b.tick_sealed_utc < prev.tick_sealed_utc) {
+        return { valid: false, checked: i, error: `Timestamp regression at seq_id=${b.seq_id}` };
+      }
+    }
+    const preimage = `${b.seq_id}|${b.tick_sealed_utc}|${b.vintage_merkle_sha256}|${b.hub_verdicts_json}|${b.meta_verdict}|${b.prev_entry_sha256}`;
+    const recomputed = await sha256HexBrowser(preimage);
+    if (recomputed !== b.entry_sha256) {
+      return {
+        valid: false,
+        checked: i,
+        error: `TAMPER DETECTED at seq_id=${b.seq_id}: recomputed ${recomputed.slice(0,16)}.. != stored ${String(b.entry_sha256).slice(0,16)}..`
+      };
+    }
+  }
+  const head = blocks[blocks.length - 1];
+  return {
+    valid: true,
+    checked: blocks.length,
+    first_seq: blocks[0].seq_id,
+    head_seq: head.seq_id,
+    head_sha256: head.entry_sha256
+  };
+}
+
+async function verifyFieldNotes(anomalyData) {
+  if (!anomalyData || !Array.isArray(anomalyData.entries)) {
+    return { valid: false, checked: 0, notes_checked: 0, error: "anomaly_log.json missing entries array" };
+  }
+  let notesChecked = 0;
+  for (let i = 0; i < anomalyData.entries.length; i++) {
+    const e = anomalyData.entries[i];
+    const preimage = `${e.seq_id}|${e.entry_sha256}|${e.observed_utc}|${e.hypothesis_id}|${e.title}|${e.note}`;
+    const recomputed = await sha256HexBrowser(preimage);
+    if (recomputed !== e.note_sha256) {
+      return {
+        valid: false,
+        checked: i,
+        notes_checked: notesChecked,
+        error: `NOTE TAMPER DETECTED in ${e.event_id}: recomputed ${recomputed.slice(0,16)}.. != stored ${String(e.note_sha256).slice(0,16)}..`
+      };
+    }
+    if (e.entry_kind === "RESEARCH_NOTE") notesChecked++;
+  }
+  return { valid: true, checked: anomalyData.entries.length, notes_checked: notesChecked };
+}
+// === END VERIFIER ===
+
+(function initObservatory() {
+  if (typeof document === "undefined") return;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+  const fmtUtc = u => u ? new Date(u * 1000).toISOString().replace(".000Z", "Z") : "--";
+  const fmtLead = m => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h > 0 ? `+${h}h ${r}m` : `+${r}m`; };
+  const verdictColor = v => v === "VETO" ? "#ef4444" : (v === "SHIFT" ? "#f59e0b" : (v === "CALM" ? "#10b981" : "#94a3b8"));
+  const badgeCls = v => v === "EPISTEMIC_GAP" ? "b-GAP" : `b-${v}`;
+  const projX = lon => ((lon + 180) / 360) * 1000;
+  const projY = lat => ((90 - lat) / 180) * 500;
+  const layerColors = {1:"#a78bfa",2:"#c084fc",3:"#38bdf8",4:"#0ea5e9",5:"#14b8a6",6:"#f59e0b",7:"#ec4899"};
+
+  let obsData = null, chainCache = null, anomalyCache = null, activeFilter = "ALL", activeLogFilter = "ALL", activeLayer = 0;
+
+  document.querySelectorAll("#mainNav button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#mainNav button").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      $(btn.dataset.pane).classList.add("active");
+    });
+  });
+
+  function renderSparkline(hist) {
+    if (!hist || !hist.length) return "";
+    const w = 420, h = 54, pad = 5;
+    const pts = hist.map((v, i) => {
+      const x = pad + (hist.length === 1 ? (w - 2 * pad) / 2 : (i / (hist.length - 1)) * (w - 2 * pad));
+      const y = h - pad - Math.max(0, Math.min(1, v)) * (h - 2 * pad);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+    return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:54px;background:#040812;border:1px solid #16233d;border-radius:6px;margin-top:5px"><polyline fill="none" stroke="#38bdf8" stroke-width="2" points="${pts}"/></svg>`;
+  }
+
+  function selectHub(hub) {
+    $("inspTitle").textContent = `${hub.hub_id} (L${hub.layer})`;
+    $("inspBadges").innerHTML = `<span class="badge ${badgeCls(hub.verdict)}">${esc(hub.verdict)}</span> <span class="badge ${hub.warmup_status === "VERIFIED_LIVE" ? "b-LIVE" : "b-CAL"}">${esc(hub.warmup_status)}</span>`;
+    $("inspCoords").textContent = `${hub.continent} (${hub.lat.toFixed(1)}, ${hub.lon.toFixed(1)})`;
+    $("inspDesc").textContent = hub.description;
+    const pct = Math.min(100, Math.round((hub.ticks_observed / Math.max(1, hub.min_warmup_ticks)) * 100));
+    $("inspStats").innerHTML = `
+      <div class="kpi"><div class="lbl">Surprise</div><div class="val">${hub.surprise_norm.toFixed(4)}</div></div>
+      <div class="kpi"><div class="lbl">Decoupling</div><div class="val">${hub.decoupling_ratio.toFixed(4)}</div></div>
+      <div class="kpi"><div class="lbl">Leaves</div><div class="val">${hub.leaves_reporting} (Q:${hub.quarantined})</div></div>
+      <div class="kpi"><div class="lbl">48h Warmup</div><div class="val">${hub.ticks_observed}/${hub.min_warmup_ticks} (${pct}%)</div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div></div>`;
+    $("inspSparkWrap").innerHTML = `<div style="font-size:10px;color:var(--muted);font-family:var(--mono)">EXCESS-SURPRISE CURVE (LAST ${hub.surprise_history.length} TICKS)</div>${renderSparkline(hub.surprise_history)}`;
+  }
+
+  function renderMap() {
+    if (!obsData) return;
+    $("sensorDots").innerHTML = (obsData.sensor_dots || []).map(d => {
+      const op = activeLayer && d.layer !== activeLayer ? "0.10" : "0.48";
+      return `<circle cx="${projX(d.lon).toFixed(1)}" cy="${projY(d.lat).toFixed(1)}" r="1.8" fill="${layerColors[d.layer] || "#38bdf8"}" opacity="${op}"/>`;
+    }).join("");
+    const gH = $("hubMarkers");
+    gH.innerHTML = (obsData.hubs || []).map((h, i) => {
+      const dim = activeLayer && h.layer !== activeLayer ? "0.22" : "1.0";
+      const col = verdictColor(h.verdict);
+      const r = h.layer === 7 ? 7.2 : 6.2;
+      return `<g class="hub-dot" data-idx="${i}" opacity="${dim}"><circle cx="${projX(h.lon).toFixed(1)}" cy="${projY(h.lat).toFixed(1)}" r="${(r+3.5).toFixed(1)}" fill="${col}" opacity="0.22"/><circle cx="${projX(h.lon).toFixed(1)}" cy="${projY(h.lat).toFixed(1)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${esc(h.hub_id)} [L${h.layer}]: ${esc(h.verdict)} (${h.leaves_reporting} leaves)</title></circle></g>`;
+    }).join("");
+    gH.querySelectorAll(".hub-dot").forEach(el => el.addEventListener("click", () => selectHub(obsData.hubs[Number(el.dataset.idx)])));
+  }
+
+  function renderLayers() {
+    if (!obsData) return;
+    const box = $("layerStack");
+    box.innerHTML = (obsData.layers || []).map(l => `
+      <div class="layer-row ${activeLayer === l.layer ? "active" : ""}" data-lyr="${l.layer}" style="border-left-color:${layerColors[l.layer] || "#38bdf8"}">
+        <div class="layer-top">
+          <span class="layer-title">L${l.layer} &middot; ${esc(l.title)}</span>
+          <span class="badge ${badgeCls(l.worst_verdict)}">${esc(l.worst_verdict)}</span>
+        </div>
+        <div class="layer-meta">
+          <span>${esc(l.altitude_band)}</span>
+          <span>${l.hub_count} hubs &middot; ${l.active_leaves} leaves &middot; surp=${l.max_surprise.toFixed(3)}</span>
+        </div>
+      </div>`).join("");
+    box.querySelectorAll(".layer-row").forEach(row => row.addEventListener("click", () => {
+      const lv = Number(row.dataset.lyr);
+      activeLayer = activeLayer === lv ? 0 : lv;
+      renderLayers(); renderMap(); renderHubGrid();
+    }));
+  }
+
+  function renderHubGrid() {
+    if (!obsData) return;
+    const list = (obsData.hubs || []).filter(h => {
+      if (activeFilter === "L7" && h.layer !== 7) return false;
+      if ((activeFilter === "VERIFIED_LIVE" || activeFilter === "CALIBRATING") && h.warmup_status !== activeFilter) return false;
+      if (activeLayer && h.layer !== activeLayer) return false;
+      return true;
+    });
+    const grid = $("hubGrid");
+    grid.innerHTML = list.map(h => {
+      const pct = Math.min(100, Math.round((h.ticks_observed / Math.max(1, h.min_warmup_ticks)) * 100));
+      return `<div class="hub-card" data-hid="${esc(h.hub_id)}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:5px">
+          <span class="hid">L${h.layer} ${esc(h.hub_id)}</span>
+          <span class="badge ${badgeCls(h.verdict)}">${esc(h.verdict)}</span>
+        </div>
+        <div class="hdesc">${esc(h.description)}</div>
+        <div class="hstats">
+          <span>${h.leaves_reporting} leaves</span>
+          <span>surp ${h.surprise_norm.toFixed(3)}</span>
+          <span class="badge ${h.warmup_status === "VERIFIED_LIVE" ? "b-LIVE" : "b-CAL"}">${pct}%</span>
+        </div>
+      </div>`;
+    }).join("") || `<div class="empty-state">No hubs match the active filter.</div>`;
+    grid.querySelectorAll(".hub-card").forEach(c => c.addEventListener("click", () => {
+      const h = obsData.hubs.find(x => x.hub_id === c.dataset.hid);
+      if (h) {
+        selectHub(h);
+        document.querySelector('#mainNav button[data-pane="pMap"]').click();
+        $("hubInspector").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }));
+  }
+
+  function renderHypotheses(hdata) {
+    if (!hdata || !hdata.hypotheses) return;
+    $("hypAnchor").textContent = `${hdata.hypotheses.length} Sealed Hypotheses | Head seq=${hdata.head_seq_id}`;
+    $("hypGrid").innerHTML = hdata.hypotheses.map(h => {
+      const sCls = h.status === "VERIFIED EARLY HIT" ? "b-HIT" : (h.status === "CANDIDATE PRECURSOR LOGGED" ? "b-CAND" : "b-MON");
+      const pills = (h.linked_hubs || []).map(p => `<span class="pill"><span style="color:${verdictColor(p.verdict)}">&bull;</span> ${esc(p.hub_id)} (${p.leaves_reporting})</span>`).join("");
+      return `<div class="hyp-card">
+        <div class="htop"><span class="badge b-NOTE">${esc(h.hypothesis_id)}</span><span class="badge ${sCls}">${esc(h.status)}</span></div>
+        <div class="htitle">${esc(h.title)}</div>
+        <div class="hchain">${esc(h.domain_chain)}</div>
+        <div class="hstmt">${esc(h.statement)}</div>
+        <div class="pills">${pills}</div>
+        <div class="hyp-foot">Anomalies: ${h.prospective_anomaly_count} | Verified Hits: ${h.verified_hit_count} | Notes: ${h.research_note_count}<br>Registered seq=${h.registration_seq_id} (${fmtUtc(h.registered_utc)}) &middot; SHA-256: ${esc(h.registration_sha256.slice(0,24))}&hellip;</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderAnomalyLog() {
+    if (!anomalyCache) return;
+    $("logCounts").textContent = `${anomalyCache.total_entries} total | ${anomalyCache.research_note_count} notes | ${anomalyCache.prospective_match_count} matches | ${anomalyCache.auto_anomaly_count} auto`;
+    const list = (anomalyCache.entries || []).filter(e => activeLogFilter === "ALL" || e.entry_kind === activeLogFilter);
+    if (!list.length) {
+      $("anomalyFeed").innerHTML = `<div class="empty-state">No anomaly or field note entries match this filter yet.</div>`;
+      return;
+    }
+    $("anomalyFeed").innerHTML = list.map(e => {
+      const kCls = e.entry_kind === "RESEARCH_NOTE" ? "k-NOTE" : (e.entry_kind === "PROSPECTIVE_LEAD_MATCH" ? "k-MATCH" : "k-AUTO");
+      const bCls = e.entry_kind === "RESEARCH_NOTE" ? "b-NOTE" : (e.entry_kind === "PROSPECTIVE_LEAD_MATCH" ? "b-HIT" : badgeCls(e.verdict));
+      const drv = (e.top_drivers && e.top_drivers.length) ? `<div class="drivers">Top Drivers: ${e.top_drivers.map(d => `${esc(d.leaf_id)} [${esc(d.verdict)} s=${Number(d.surprise_norm).toFixed(3)}: ${esc(d.raw_delta_summary)}]`).join(" | ")}</div>` : "";
+      return `<div class="log-entry ${kCls}">
+        <div class="log-meta">
+          <span class="badge ${bCls}">${esc(e.warmup_badge || e.entry_kind)}</span>
+          <span class="badge b-CAL">${esc(e.hypothesis_id)}</span>
+          <span>seq=${e.seq_id}</span>
+          <span>${fmtUtc(e.observed_utc)}</span>
+          <span>hub=${esc(e.hub_id)}</span>
+          ${e.excess_surprise > 0 ? `<span>surp=${Number(e.excess_surprise).toFixed(4)}</span>` : ""}
+        </div>
+        <div class="log-title">${esc(e.title)}</div>
+        <div class="log-body">${esc(e.note)}</div>
+        ${drv}
+        <div style="font-family:var(--mono);font-size:10px;color:var(--muted);word-break:break-all">block=${esc(String(e.entry_sha256).slice(0,20))}&hellip; &middot; note_sha256=${esc(String(e.note_sha256).slice(0,24))}&hellip;</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderReceipts(rdata) {
+    if (!rdata) return;
+    $("oracleCounts").textContent = `${rdata.total_official_outcomes} blind alerts | ${rdata.ledger_ticks} ticks`;
+    const box = $("receiptsBox");
+    if (rdata.verified_receipts && rdata.verified_receipts.length) {
+      box.innerHTML = rdata.verified_receipts.map(r => `
+        <div class="receipt">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <strong>${esc(r.source_agency)} &mdash; ${esc(r.event_type)} (${esc(r.region_label)})</strong>
+            <span class="badge b-LIVE">LEAD ${fmtLead(r.lead_minutes)}</span>
+          </div>
+          <div class="receipt-cols">
+            <div>S.A.B.L.E. ${esc(r.sable_verdict)}: ${fmtUtc(r.sable_shift_sealed_utc)}<br>SHA: ${esc(r.sable_entry_sha256.slice(0,18))}&hellip;</div>
+            <div>Official Alert: ${fmtUtc(r.official_first_seen_utc)}<br>Hub: ${esc(r.target_hub)}</div>
+          </div>
+        </div>`).join("");
+    } else {
+      box.innerHTML = `<div class="empty-state"><strong>Monitoring &mdash; Accumulating Prospective Receipts</strong><br>${esc(rdata.monitoring_message)}</div>`;
+    }
+    $("oracleFeed").innerHTML = (rdata.recent_official_alerts || []).slice(0, 12).map(a => `
+      <div class="alert-row">
+        <span><span class="badge b-CAL">${esc(a.source_agency)}</span> ${esc(a.event_type)} (${esc(a.region_label)})</span>
+        <span style="color:var(--muted)">${fmtUtc(a.official_first_seen_utc)}</span>
+      </div>`).join("") || `<div style="font-size:11.5px;color:var(--muted)">No severe official alerts in window.</div>`;
+  }
+
+  document.querySelectorAll("#hubFilterTabs .tab").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("#hubFilterTabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderHubGrid();
+  }));
+  document.querySelectorAll("#logFilterTabs .tab").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll("#logFilterTabs .tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeLogFilter = btn.dataset.lfilter;
+    renderAnomalyLog();
+  }));
+
+  $("btnVerify").addEventListener("click", async () => {
+    const out = $("verifyOut");
+    out.textContent = "Fetching chain_tail.json & anomaly_log.json and running WebCrypto SHA-256 audits...";
+    try {
+      const [cData, aData] = await Promise.all([
+        chainCache ? Promise.resolve(chainCache) : fetch("chain_tail.json", { cache: "no-store" }).then(r => r.json()),
+        anomalyCache ? Promise.resolve(anomalyCache) : fetch("anomaly_log.json", { cache: "no-store" }).then(r => r.json())
+      ]);
+      chainCache = cData; anomalyCache = aData;
+      const t0 = performance.now();
+      const [rc, rn] = await Promise.all([verifyVisionChain(cData), verifyFieldNotes(aData)]);
+      const ms = (performance.now() - t0).toFixed(1);
+      if (rc.valid && rn.valid) {
+        out.style.color = "#34d399";
+        out.textContent = `VERIFICATION PASSED (${ms} ms via native WebCrypto SHA-256)\n` +
+          `1) Ledger Chain : ${rc.checked}/${rc.checked} blocks verified (seq ${rc.first_seq} -> ${rc.head_seq}, 0 breaks)\n` +
+          `   Head SHA-256 : ${rc.head_sha256}\n` +
+          `   Genesis Hash : ${cData.genesis_entry_sha256}\n` +
+          `2) Field Log    : ${rn.checked}/${rn.checked} anomaly/note digests verified (${rn.notes_checked} pinned researcher note(s))`;
+      } else {
+        out.style.color = "#f87171";
+        out.textContent = `VERIFICATION FAILED\nChain: ${rc.valid ? "PASS" : rc.error}\nNotes: ${rn.valid ? "PASS" : rn.error}`;
+      }
+    } catch (e) {
+      out.style.color = "#f87171";
+      out.textContent = `Verification error: ${e}`;
+    }
+  });
+
+  async function boot() {
+    try {
+      const [obs, rec, hyp, log] = await Promise.all([
+        fetch("live_observatory.json", { cache: "no-store" }).then(r => r.json()),
+        fetch("receipts.json", { cache: "no-store" }).then(r => r.json()),
+        fetch("hypotheses.json", { cache: "no-store" }).then(r => r.json()),
+        fetch("anomaly_log.json", { cache: "no-store" }).then(r => r.json())
+      ]);
+      obsData = obs; anomalyCache = log;
+      $("kMeta").innerHTML = `<span class="badge ${badgeCls(obs.meta_verdict)}">${esc(obs.meta_verdict)}</span>`;
+      $("pulseDot").style.background = verdictColor(obs.meta_verdict);
+      $("pulseDot").style.boxShadow = `0 0 10px ${verdictColor(obs.meta_verdict)}`;
+      $("kSensors").textContent = `${obs.active_leaf_count.toLocaleString()} (Q:${obs.quarantined_leaf_count})`;
+      $("kHubs").textContent = `${obs.hub_count} (${obs.verified_live_hubs} Live)`;
+      $("kUtc").textContent = fmtUtc(obs.tick_sealed_utc).slice(11, 19) + "Z";
+      $("kHash").textContent = `#${obs.seq_id} ${obs.entry_sha256.slice(0, 10)}..`;
+      $("warmupCounts").textContent = `VERIFIED_LIVE: ${obs.verified_live_hubs} | CALIBRATING: ${obs.calibrating_hubs} (gate: ${obs.min_warmup_ticks} ticks / 48h)`;
+      renderLayers(); renderMap(); renderHubGrid();
+      renderHypotheses(hyp); renderAnomalyLog(); renderReceipts(rec);
+      if (obs.hubs && obs.hubs.length) selectHub(obs.hubs[0]);
+    } catch (e) {
+      $("kMeta").textContent = "OFFLINE";
+    }
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
