@@ -31,7 +31,7 @@ nav.mnav button.active{background:linear-gradient(135deg,#0369a1,#0284c7);color:
 .b-NOTE{background:rgba(167,139,250,.18);color:#c4b5fd;border:1px solid rgba(167,139,250,.5)}
 .grid-main{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:14px}
 @media(max-width:980px){.grid-main{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:13px 14px;box-shadow:0 6px 24px rgba(0,0,0,.35);margin-bottom:14px;overflow:visible}
 .card h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .map-box{position:relative;background:#040812;border:1px solid #16233d;border-radius:8px;overflow:hidden}
 svg#worldMap{width:100%;height:auto;display:block}
@@ -39,13 +39,15 @@ svg#worldMap{width:100%;height:auto;display:block}
 .stack-list{display:flex;flex-direction:column;gap:7px}
 .layer-row{background:var(--panel2);border:1px solid var(--border);border-left:4px solid var(--cyan);border-radius:7px;padding:8px 11px;cursor:pointer}
 .layer-row:hover,.layer-row.active{background:#162442;border-color:#38bdf8}
-.layer-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.layer-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 .layer-title{font-weight:700;font-size:12.5px;color:#fff}
 .layer-meta{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.inspector{margin-top:10px;background:#09101f;border:1px solid #24385f;border-radius:8px;padding:11px}
+.inspector{margin-top:10px;background:#09101f;border:1px solid #24385f;border-radius:8px;padding:12px 12px 18px;height:auto;max-height:none;overflow:visible}
 .insp-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.insp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:8px 0}
-@media(max-width:640px){.insp-grid{grid-template-columns:repeat(2,1fr)}}
+.insp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.insp-grid .kpi{min-width:0;padding:8px 10px;overflow:visible}
+.insp-grid .kpi .val{font-size:12.5px;line-height:1.3;word-break:break-word}
+@media(max-width:720px){.insp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .prog-bar{height:6px;background:#16233d;border-radius:4px;overflow:hidden;margin-top:4px}
 .prog-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--emerald))}
 .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
@@ -323,8 +325,30 @@ async function verifyFieldNotes(anomalyData) {
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
   const fmtUtc = u => u ? new Date(u * 1000).toISOString().replace(".000Z", "Z") : "--";
   const fmtLead = m => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h > 0 ? `+${h}h ${r}m` : `+${r}m`; };
-  const verdictColor = v => v === "VETO" ? "#ef4444" : (v === "SHIFT" ? "#f59e0b" : (v === "CALM" ? "#10b981" : "#94a3b8"));
+  const verdictColor = (v, wstat) => {
+    if (v === "CALM") return "#10b981";
+    if (v === "EPISTEMIC_GAP") return "#94a3b8";
+    if (wstat && wstat !== "VERIFIED_LIVE") return "#f59e0b";
+    return v === "VETO" ? "#ef4444" : "#f59e0b";
+  };
   const badgeCls = v => v === "EPISTEMIC_GAP" ? "b-GAP" : `b-${v}`;
+  const hubBadgeHtml = (v, wstat, pct) => {
+    if (v === "CALM") return `<span class="badge b-CALM">CALM</span>`;
+    if (v === "EPISTEMIC_GAP") return `<span class="badge b-GAP">EPISTEMIC_GAP</span>`;
+    if (wstat && wstat !== "VERIFIED_LIVE") {
+      const pTxt = typeof pct === "number" ? ` (${pct}%)` : "";
+      return `<span class="badge b-SHIFT">WARMUP &middot; ${esc(v)}${pTxt}</span>`;
+    }
+    return `<span class="badge ${badgeCls(v)}">${esc(v)}</span>`;
+  };
+  const layerBadgeHtml = l => {
+    if (l.worst_verdict === "CALM") return `<span class="badge b-CALM">CALM</span>`;
+    if (l.worst_verdict === "EPISTEMIC_GAP") return `<span class="badge b-GAP">EPISTEMIC_GAP</span>`;
+    if (!l.verified_non_calm_count) {
+      return `<span class="badge b-SHIFT">WARMUP &middot; ${esc(l.worst_verdict)} (${l.avg_warmup_pct || 0}%)</span>`;
+    }
+    return `<span class="badge ${badgeCls(l.worst_verdict)}">${esc(l.worst_verdict)}</span>`;
+  };
   const projX = lon => ((lon + 180) / 360) * 1000;
   const projY = lat => ((90 - lat) / 180) * 500;
   const layerColors = {1:"#a78bfa",2:"#c084fc",3:"#38bdf8",4:"#0ea5e9",5:"#14b8a6",6:"#f59e0b",7:"#ec4899"};
@@ -352,11 +376,11 @@ async function verifyFieldNotes(anomalyData) {
   }
 
   function selectHub(hub) {
+    const pct = Math.min(100, Math.round((hub.ticks_observed / Math.max(1, hub.min_warmup_ticks)) * 100));
     $("inspTitle").textContent = `${hub.hub_id} (L${hub.layer})`;
-    $("inspBadges").innerHTML = `<span class="badge ${badgeCls(hub.verdict)}">${esc(hub.verdict)}</span> <span class="badge ${hub.warmup_status === "VERIFIED_LIVE" ? "b-LIVE" : "b-CAL"}">${esc(hub.warmup_status)}</span>`;
+    $("inspBadges").innerHTML = `${hubBadgeHtml(hub.verdict, hub.warmup_status, pct)} <span class="badge ${hub.warmup_status === "VERIFIED_LIVE" ? "b-LIVE" : "b-CAL"}">${esc(hub.warmup_status)}</span>`;
     $("inspCoords").textContent = `${hub.continent} (${hub.lat.toFixed(1)}, ${hub.lon.toFixed(1)})`;
     $("inspDesc").textContent = hub.description;
-    const pct = Math.min(100, Math.round((hub.ticks_observed / Math.max(1, hub.min_warmup_ticks)) * 100));
     $("inspStats").innerHTML = `
       <div class="kpi"><div class="lbl">Surprise</div><div class="val">${hub.surprise_norm.toFixed(4)}</div></div>
       <div class="kpi"><div class="lbl">Decoupling</div><div class="val">${hub.decoupling_ratio.toFixed(4)}</div></div>
@@ -374,9 +398,10 @@ async function verifyFieldNotes(anomalyData) {
     const gH = $("hubMarkers");
     gH.innerHTML = (obsData.hubs || []).map((h, i) => {
       const dim = activeLayer && h.layer !== activeLayer ? "0.22" : "1.0";
-      const col = verdictColor(h.verdict);
+      const col = verdictColor(h.verdict, h.warmup_status);
       const r = h.layer === 7 ? 7.2 : 6.2;
-      return `<g class="hub-dot" data-idx="${i}" opacity="${dim}"><circle cx="${projX(h.lon).toFixed(1)}" cy="${projY(h.lat).toFixed(1)}" r="${(r+3.5).toFixed(1)}" fill="${col}" opacity="0.22"/><circle cx="${projX(h.lon).toFixed(1)}" cy="${projY(h.lat).toFixed(1)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${esc(h.hub_id)} [L${h.layer}]: ${esc(h.verdict)} (${h.leaves_reporting} leaves)</title></circle></g>`;
+      const lbl = (h.warmup_status !== "VERIFIED_LIVE" && (h.verdict === "SHIFT" || h.verdict === "VETO")) ? `WARMUP · ${h.verdict}` : h.verdict;
+      return `<g class="hub-dot" data-idx="${i}" opacity="${dim}"><circle cx="${projX(h.lon).toFixed(1)}" cy="${projY(h.lat).toFixed(1)}" r="${(r+3.5).toFixed(1)}" fill="${col}" opacity="0.22"/><circle cx="${projX(h.lon).toFixed(1)}" cy="${projY(h.lat).toFixed(1)}" r="${r}" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${esc(h.hub_id)} [L${h.layer}]: ${esc(lbl)} (${h.leaves_reporting} leaves)</title></circle></g>`;
     }).join("");
     gH.querySelectorAll(".hub-dot").forEach(el => el.addEventListener("click", () => selectHub(obsData.hubs[Number(el.dataset.idx)])));
   }
@@ -388,7 +413,7 @@ async function verifyFieldNotes(anomalyData) {
       <div class="layer-row ${activeLayer === l.layer ? "active" : ""}" data-lyr="${l.layer}" style="border-left-color:${layerColors[l.layer] || "#38bdf8"}">
         <div class="layer-top">
           <span class="layer-title">L${l.layer} &middot; ${esc(l.title)}</span>
-          <span class="badge ${badgeCls(l.worst_verdict)}">${esc(l.worst_verdict)}</span>
+          ${layerBadgeHtml(l)}
         </div>
         <div class="layer-meta">
           <span>${esc(l.altitude_band)}</span>
@@ -414,9 +439,9 @@ async function verifyFieldNotes(anomalyData) {
     grid.innerHTML = list.map(h => {
       const pct = Math.min(100, Math.round((h.ticks_observed / Math.max(1, h.min_warmup_ticks)) * 100));
       return `<div class="hub-card" data-hid="${esc(h.hub_id)}">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:5px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap">
           <span class="hid">L${h.layer} ${esc(h.hub_id)}</span>
-          <span class="badge ${badgeCls(h.verdict)}">${esc(h.verdict)}</span>
+          ${hubBadgeHtml(h.verdict, h.warmup_status, pct)}
         </div>
         <div class="hdesc">${esc(h.description)}</div>
         <div class="hstats">
@@ -441,7 +466,7 @@ async function verifyFieldNotes(anomalyData) {
     $("hypAnchor").textContent = `${hdata.hypotheses.length} Sealed Hypotheses | Head seq=${hdata.head_seq_id}`;
     $("hypGrid").innerHTML = hdata.hypotheses.map(h => {
       const sCls = h.status === "VERIFIED EARLY HIT" ? "b-HIT" : (h.status === "CANDIDATE PRECURSOR LOGGED" ? "b-CAND" : "b-MON");
-      const pills = (h.linked_hubs || []).map(p => `<span class="pill"><span style="color:${verdictColor(p.verdict)}">&bull;</span> ${esc(p.hub_id)} (${p.leaves_reporting})</span>`).join("");
+      const pills = (h.linked_hubs || []).map(p => `<span class="pill"><span style="color:${verdictColor(p.verdict, p.warmup_status)}">&bull;</span> ${esc(p.hub_id)} (${p.leaves_reporting})</span>`).join("");
       return `<div class="hyp-card">
         <div class="htop"><span class="badge b-NOTE">${esc(h.hypothesis_id)}</span><span class="badge ${sCls}">${esc(h.status)}</span></div>
         <div class="htitle">${esc(h.title)}</div>
