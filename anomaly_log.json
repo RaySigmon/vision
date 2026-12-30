@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "head_seq_id": 42,
-  "head_entry_sha256": "4c1c94062a5adfe301aa04cb940eda9f618022dd6324a82f190d0f73a9399b62",
+  "head_seq_id": 43,
+  "head_entry_sha256": "22318bb2a0dc6699de278b8b4d65373d5de39d524cf9e5d4ed95b820b881e98d",
   "total_entries": 10,
   "research_note_count": 1,
   "prospective_match_count": 0,
