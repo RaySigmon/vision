@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "head_seq_id": 39,
-  "head_entry_sha256": "82d72261d56c6a838b756403c1eb3e2b510c2f683dc707fcee6cc1fb64daa056",
+  "head_seq_id": 40,
+  "head_entry_sha256": "f3a7ae4c083eb7f17f0c3354932c7e463e0bdf4f390cf4251bb4a4c374fd24ee",
   "hypotheses": [
     {
       "hypothesis_id": "H-01",
@@ -19,15 +19,15 @@
       "linked_hubs": [
         {
           "hub_id": "hub_space_l1_magnetosphere",
-          "verdict": "CALM",
-          "surprise_norm": 0.0393,
+          "verdict": "VETO",
+          "surprise_norm": 0.2287,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 24
         },
         {
           "hub_id": "hub_geomag_ground",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.2164,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 16
         },
@@ -55,7 +55,7 @@
         {
           "hub_id": "hub_air_europe",
           "verdict": "VETO",
-          "surprise_norm": 0.1127,
+          "surprise_norm": 0.12,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         }
@@ -66,8 +66,8 @@
       "title": "12-Trench Abyssal DART + Tectonic Coincidence vs. Single-Buoy Mooring Glitch Veto",
       "domain_chain": "Abyssal 12-DART -> Plate-Boundary Seismic -> Coastal Surge",
       "statement": "Cross-coupling 12 deep-ocean DART bottom-pressure recorders (-2,770 m to -5,805 m) with plate-boundary seismic zones and coastal surge gauges will isolate unilateral sensor/mooring spikes (0 false global Meta-VETOs) while surfacing real basin-wide acoustic/barometric/tsunami waves on initial arrival.",
-      "status": "ACTIVE MONITORING",
-      "prospective_anomaly_count": 0,
+      "status": "CANDIDATE PRECURSOR LOGGED",
+      "prospective_anomaly_count": 1,
       "verified_hit_count": 0,
       "research_note_count": 0,
       "registration_seq_id": 38,
@@ -78,21 +78,21 @@
         {
           "hub_id": "hub_abyssal_dart",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0097,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 12
         },
         {
           "hub_id": "hub_seismic_ring_west",
-          "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "verdict": "VETO",
+          "surprise_norm": 0.5207,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
         {
           "hub_id": "hub_seismic_ring_east",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0887,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 18
         },
@@ -105,8 +105,8 @@
         },
         {
           "hub_id": "hub_coastal_surge",
-          "verdict": "VETO",
-          "surprise_norm": 0.1006,
+          "verdict": "CALM",
+          "surprise_norm": 0.0441,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 273
         }
@@ -117,8 +117,8 @@
       "title": "Offshore Marine-to-Coastal Storm Surge & Air-Cargo Chokepoint Precursor",
       "domain_chain": "Offshore Buoys -> Coastal Surge -> Global Air-Cargo Superhubs",
       "statement": "Coupled offshore buoy swell-period acceleration and barometric pressure drops will precede coastal storm-surge residual spikes (hub_coastal_surge) and international air-freight/canal disruptions by 2-8 hours.",
-      "status": "ACTIVE MONITORING",
-      "prospective_anomaly_count": 0,
+      "status": "CANDIDATE PRECURSOR LOGGED",
+      "prospective_anomaly_count": 1,
       "verified_hit_count": 0,
       "research_note_count": 0,
       "registration_seq_id": 38,
@@ -128,50 +128,50 @@
       "linked_hubs": [
         {
           "hub_id": "hub_ocean_npac",
-          "verdict": "CALM",
-          "surprise_norm": 0.0686,
+          "verdict": "VETO",
+          "surprise_norm": 0.1256,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 230
         },
         {
           "hub_id": "hub_ocean_natl_eu",
-          "verdict": "CALM",
-          "surprise_norm": 0.0835,
+          "verdict": "VETO",
+          "surprise_norm": 0.1148,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 270
         },
         {
           "hub_id": "hub_ocean_gulf_carib",
           "verdict": "CALM",
-          "surprise_norm": 0.0,
+          "surprise_norm": 0.0304,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         },
         {
           "hub_id": "hub_coastal_surge",
-          "verdict": "VETO",
-          "surprise_norm": 0.1006,
+          "verdict": "CALM",
+          "surprise_norm": 0.0441,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 273
         },
         {
           "hub_id": "hub_air_namer",
           "verdict": "CALM",
-          "surprise_norm": 0.1055,
+          "surprise_norm": 0.033,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 226
         },
         {
           "hub_id": "hub_air_europe",
           "verdict": "VETO",
-          "surprise_norm": 0.1127,
+          "surprise_norm": 0.12,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 200
         },
         {
           "hub_id": "hub_air_asiapac",
           "verdict": "VETO",
-          "surprise_norm": 0.0985,
+          "surprise_norm": 0.3218,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 170
         }
@@ -194,7 +194,7 @@
         {
           "hub_id": "hub_wildfire_global",
           "verdict": "VETO",
-          "surprise_norm": 0.0553,
+          "surprise_norm": 0.2254,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 116
         },
@@ -224,21 +224,21 @@
         {
           "hub_id": "hub_hydro_west",
           "verdict": "VETO",
-          "surprise_norm": 0.2004,
+          "surprise_norm": 0.0979,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 197
         },
         {
           "hub_id": "hub_hydro_central",
           "verdict": "CALM",
-          "surprise_norm": 0.104,
+          "surprise_norm": 0.0062,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 211
         },
         {
           "hub_id": "hub_hydro_east",
           "verdict": "VETO",
-          "surprise_norm": 0.2004,
+          "surprise_norm": 0.0979,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 212
         },
@@ -281,8 +281,8 @@
       "linked_hubs": [
         {
           "hub_id": "hub_net_bgp_backbone",
-          "verdict": "CALM",
-          "surprise_norm": 0.0575,
+          "verdict": "VETO",
+          "surprise_norm": 0.1951,
           "warmup_status": "CALIBRATING",
           "leaves_reporting": 57
         },

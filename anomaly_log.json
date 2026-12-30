@@ -1,12 +1,88 @@
 {
   "schema_version": 1,
-  "head_seq_id": 39,
-  "head_entry_sha256": "82d72261d56c6a838b756403c1eb3e2b510c2f683dc707fcee6cc1fb64daa056",
-  "total_entries": 5,
+  "head_seq_id": 40,
+  "head_entry_sha256": "f3a7ae4c083eb7f17f0c3354932c7e463e0bdf4f390cf4251bb4a4c374fd24ee",
+  "total_entries": 7,
   "research_note_count": 1,
   "prospective_match_count": 0,
-  "auto_anomaly_count": 4,
+  "auto_anomaly_count": 6,
   "entries": [
+    {
+      "event_id": "AUTO:40:hub_air_asiapac",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 40,
+      "observed_utc": 1798605916,
+      "entry_sha256": "f3a7ae4c083eb7f17f0c3354932c7e463e0bdf4f390cf4251bb4a4c374fd24ee",
+      "hub_id": "hub_air_asiapac",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[CALIBRATING — WARMUP TICK 23/192]",
+      "verdict": "VETO",
+      "excess_surprise": 0.3218,
+      "hypothesis_id": "H-03",
+      "title": "hub_air_asiapac VETO (surp=0.3218) [CALIBRATING — WARMUP TICK 23/192]",
+      "note": "L3 hub hub_air_asiapac recorded VETO with excess_surprise=0.3218, decoupling=0.0000, reporting=170/quarantined=15; top driver leaf_metar_rcqc.",
+      "top_drivers": [
+        {
+          "leaf_id": "leaf_metar_rcqc",
+          "verdict": "VETO",
+          "surprise_norm": 0.9264,
+          "raw_delta_summary": "c0=0.274 c1=0.000 c2=8.000 c3=10.000 (innov=+0.004)"
+        },
+        {
+          "leaf_id": "leaf_metar_rjbb",
+          "verdict": "VETO",
+          "surprise_norm": 0.9264,
+          "raw_delta_summary": "c0=0.491 c1=0.000 c2=2.000 c3=10.000 (innov=+0.137)"
+        },
+        {
+          "leaf_id": "leaf_metar_vtbs",
+          "verdict": "VETO",
+          "surprise_norm": 0.9198,
+          "raw_delta_summary": "c0=2.425 c1=0.000 c2=4.000 c3=10.000 (innov=+0.245)"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "086f0aab29ed051b22e8a786c315a9843bacee51dc0e4be897629ad0e71abca3"
+    },
+    {
+      "event_id": "AUTO:40:hub_seismic_ring_west",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 40,
+      "observed_utc": 1798605916,
+      "entry_sha256": "f3a7ae4c083eb7f17f0c3354932c7e463e0bdf4f390cf4251bb4a4c374fd24ee",
+      "hub_id": "hub_seismic_ring_west",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[CALIBRATING — WARMUP TICK 23/192]",
+      "verdict": "VETO",
+      "excess_surprise": 0.5207,
+      "hypothesis_id": "H-02",
+      "title": "hub_seismic_ring_west VETO (surp=0.5207) [CALIBRATING — WARMUP TICK 23/192]",
+      "note": "L6 hub hub_seismic_ring_west recorded VETO with excess_surprise=0.5207, decoupling=0.0139, reporting=18/quarantined=0; top driver leaf_eq_vanuatu_new_caledonia.",
+      "top_drivers": [
+        {
+          "leaf_id": "leaf_eq_vanuatu_new_caledonia",
+          "verdict": "VETO",
+          "surprise_norm": 1.0,
+          "raw_delta_summary": "c0=1.000 c1=5.100 c2=1.000 c3=12.450 (innov=+1.000)"
+        },
+        {
+          "leaf_id": "leaf_eq_honshu_japan",
+          "verdict": "VETO",
+          "surprise_norm": 0.3263,
+          "raw_delta_summary": "c0=1.000 c1=5.100 c2=1.000 c3=12.450 (innov=+0.191)"
+        },
+        {
+          "leaf_id": "leaf_eq_banda_timor",
+          "verdict": "CALM",
+          "surprise_norm": 0.0,
+          "raw_delta_summary": "c0=1.000 c1=4.100 c2=0.000 c3=10.950 (innov=+0.000)"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "03fe79366dff8d114f7c0b548f088fc0c12cd2043387444b2050f9214e41f1b0"
+    },
     {
       "event_id": "NOTE-0001-S38-e82653f6",
       "entry_kind": "RESEARCH_NOTE",
