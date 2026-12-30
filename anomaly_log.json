@@ -1,12 +1,50 @@
 {
   "schema_version": 1,
-  "head_seq_id": 40,
-  "head_entry_sha256": "f3a7ae4c083eb7f17f0c3354932c7e463e0bdf4f390cf4251bb4a4c374fd24ee",
-  "total_entries": 7,
+  "head_seq_id": 41,
+  "head_entry_sha256": "07b284ad1b1a969a1c4406d66625ae10c6a39f554a324020cd6814d1a963df97",
+  "total_entries": 8,
   "research_note_count": 1,
   "prospective_match_count": 0,
-  "auto_anomaly_count": 6,
+  "auto_anomaly_count": 7,
   "entries": [
+    {
+      "event_id": "AUTO:41:hub_air_europe",
+      "entry_kind": "AUTO_ANOMALY",
+      "seq_id": 41,
+      "observed_utc": 1798606815,
+      "entry_sha256": "07b284ad1b1a969a1c4406d66625ae10c6a39f554a324020cd6814d1a963df97",
+      "hub_id": "hub_air_europe",
+      "warmup_status": "CALIBRATING",
+      "warmup_badge": "[CALIBRATING — WARMUP TICK 24/192]",
+      "verdict": "VETO",
+      "excess_surprise": 0.6373,
+      "hypothesis_id": "H-03",
+      "title": "hub_air_europe VETO (surp=0.6373) [CALIBRATING — WARMUP TICK 24/192]",
+      "note": "L3 hub hub_air_europe recorded VETO with excess_surprise=0.6373, decoupling=0.0065, reporting=200/quarantined=15; top driver leaf_metar_ebci.",
+      "top_drivers": [
+        {
+          "leaf_id": "leaf_metar_ebci",
+          "verdict": "VETO",
+          "surprise_norm": 0.9264,
+          "raw_delta_summary": "c0=0.146 c1=0.000 c2=16.000 c3=10.000 (innov=+0.116)"
+        },
+        {
+          "leaf_id": "leaf_metar_eddh",
+          "verdict": "VETO",
+          "surprise_norm": 0.9264,
+          "raw_delta_summary": "c0=0.075 c1=0.000 c2=11.000 c3=10.000 (innov=+0.033)"
+        },
+        {
+          "leaf_id": "leaf_metar_eddp",
+          "verdict": "VETO",
+          "surprise_norm": 0.9264,
+          "raw_delta_summary": "c0=0.260 c1=0.000 c2=13.000 c3=10.000 (innov=+0.165)"
+        }
+      ],
+      "lead_minutes": null,
+      "official_first_seen_utc": null,
+      "note_sha256": "f5e692595f5668e83b7e44f9df49c7bd090e0058479f6b80ba8ba9ef49b682e9"
+    },
     {
       "event_id": "AUTO:40:hub_air_asiapac",
       "entry_kind": "AUTO_ANOMALY",
